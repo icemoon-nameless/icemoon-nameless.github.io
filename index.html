@@ -10,7 +10,7 @@
   :root{
     --wine:#722f37;
     --text:#f7ecec;
-    --muted:#e0aeb4;
+    --muted:#a9c3e8;
     --brd:rgba(255,255,255,.28);
   }
   *{margin:0;padding:0;box-sizing:border-box;}
@@ -18,7 +18,7 @@
   body{
     font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
     color:var(--text);
-    background:#12040a;
+    background:#040814;
     min-height:100vh;
     overflow-x:hidden;
     -webkit-font-smoothing:antialiased;
@@ -28,10 +28,10 @@
   .bg{
     position:fixed;inset:0;z-index:-3;
     background:
-      radial-gradient(1100px 700px at 85% -10%, rgba(176,32,54,.55), transparent 60%),
-      radial-gradient(900px 650px at -10% 32%, rgba(114,47,55,.65), transparent 60%),
-      radial-gradient(760px 540px at 72% 112%, rgba(90,10,24,.85), transparent 60%),
-      linear-gradient(160deg,#23060c 0%, #0d0507 55%, #1c0509 100%);
+      radial-gradient(1100px 700px at 85% -10%, rgba(38,92,196,.55), transparent 60%),
+      radial-gradient(900px 650px at -10% 32%, rgba(23,58,128,.65), transparent 60%),
+      radial-gradient(760px 540px at 72% 112%, rgba(8,30,80,.85), transparent 60%),
+      linear-gradient(160deg,#06122e 0%, #040814 55%, #051026 100%);
   }
   .bg::after{
     content:"";position:absolute;inset:0;
@@ -41,14 +41,14 @@
     -webkit-mask-image:radial-gradient(85% 62% at 50% 0%, #000 25%, transparent 100%);
   }
   .orb{position:fixed;border-radius:50%;filter:blur(72px);z-index:-2;pointer-events:none;will-change:transform;}
-  .orb1{width:360px;height:360px;background:#8e1626;top:-100px;right:-80px;opacity:.55;animation:drift1 17s ease-in-out infinite alternate;}
-  .orb2{width:270px;height:270px;background:#5c1220;bottom:-70px;left:-70px;opacity:.5;animation:drift2 22s ease-in-out infinite alternate;}
-  .orb3{width:150px;height:150px;background:#c22a3d;top:44%;left:64%;opacity:.28;animation:drift1 26s ease-in-out infinite alternate-reverse;}
+  .orb1{width:360px;height:360px;background:#17479e;top:-100px;right:-80px;opacity:.55;animation:drift1 17s ease-in-out infinite alternate;}
+  .orb2{width:270px;height:270px;background:#0d2c66;bottom:-70px;left:-70px;opacity:.5;animation:drift2 22s ease-in-out infinite alternate;}
+  .orb3{width:150px;height:150px;background:#3d7bd6;top:44%;left:64%;opacity:.28;animation:drift1 26s ease-in-out infinite alternate-reverse;}
   @keyframes drift1{from{transform:translate(0,0) scale(1);}to{transform:translate(-44px,36px) scale(1.1);}}
   @keyframes drift2{from{transform:translate(0,0) scale(1.05);}to{transform:translate(38px,-30px) scale(.95);}}
 
   /* floating sparkles */
-  .spark{position:fixed;border-radius:50%;background:#ffd9dc;z-index:-1;pointer-events:none;opacity:0;animation:floatUp linear infinite;}
+  .spark{position:fixed;border-radius:50%;background:#cfe6ff;z-index:-1;pointer-events:none;opacity:0;animation:floatUp linear infinite;}
   @keyframes floatUp{
     0%{transform:translateY(20px);opacity:0;}
     12%{opacity:.75;}
@@ -60,7 +60,7 @@
 
   /* ---------- glass ---------- */
   .glass{
-    background:linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.05) 55%, rgba(255,120,130,.06));
+    background:linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.05) 55%, rgba(120,180,255,.07));
     -webkit-backdrop-filter:blur(20px) saturate(170%);
     backdrop-filter:blur(20px) saturate(170%);
     border:1px solid var(--brd);
@@ -89,14 +89,14 @@
   @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
   h1{font-size:45px;font-weight:700;letter-spacing:.13em;margin-top:20px;}
   h1 .shine{
-    background:linear-gradient(100deg,#fff 20%,#ffb9c0 40%,#fff 60%);
+    background:linear-gradient(100deg,#fff 20%,#a8d4ff 40%,#fff 60%);
     background-size:220% 100%;
     -webkit-background-clip:text;background-clip:text;color:transparent;
     animation:shineMove 6s linear infinite;
   }
   @keyframes shineMove{from{background-position:180% 0;}to{background-position:-80% 0;}}
   .tagline{color:var(--muted);font-size:15px;letter-spacing:.24em;margin-top:9px;}
-  .bio{margin:23px auto 0;max-width:560px;font-size:14.5px;line-height:2.0;color:#f3dee0;text-align:left;}
+  .bio{margin:23px auto 0;max-width:560px;font-size:14.5px;line-height:2.0;color:#dde9f7;text-align:left;}
   .bio b{color:#fff;}
   .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:25px;}
   .chip{
@@ -127,9 +127,9 @@
   a.card::after{content:"→";position:absolute;top:21px;right:22px;color:var(--muted);font-size:17px;transition:transform .3s, color .3s;}
   a.card:hover::after{transform:translateX(5px);color:#fff;}
   div.card{padding:25px 24px 21px;position:relative;}
-  .card .kind{font-size:11px;letter-spacing:.3em;color:#eec3c7;}
+  .card .kind{font-size:11px;letter-spacing:.3em;color:#c3d9f5;}
   .card h3{font-size:19px;margin-top:8px;font-weight:700;letter-spacing:.04em;}
-  .card p{font-size:13.5px;line-height:1.85;color:#eed9db;margin-top:8px;}
+  .card p{font-size:13.5px;line-height:1.85;color:#d9e6f5;margin-top:8px;}
   .card .meta{margin-top:14px;font-size:11.5px;color:var(--muted);letter-spacing:.06em;}
   .card.soon{opacity:.78;}
 
@@ -141,7 +141,7 @@
   }
   .links a:hover{transform:translateY(-3px);background:linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.08));}
 
-  footer{margin-top:58px;text-align:center;color:rgba(238,205,209,.55);font-size:12px;letter-spacing:.14em;line-height:2;}
+  footer{margin-top:58px;text-align:center;color:rgba(190,214,245,.55);font-size:12px;letter-spacing:.14em;line-height:2;}
 
   /* ---------- reveal animations ---------- */
   .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.8,.25,1), transform .9s cubic-bezier(.2,.8,.25,1);}
