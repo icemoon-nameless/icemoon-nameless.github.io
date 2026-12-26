@@ -119,14 +119,18 @@
     <figure class="work rv">
       <div class="deck-wrap">
         <div class="deck" id="dogsDeck">
-          <figure class="card"><img src="dog-01.png" alt="ゆるい犬イラスト 1（ウォーターマーク入り）"></figure>
-          <figure class="card"><img src="dog-02.png" alt="ゆるい犬イラスト 2（ウォーターマーク入り）"></figure>
-          <figure class="card"><img src="dog-03.png" alt="ゆるい犬イラスト 3（ウォーターマーク入り）"></figure>
+          <figure class="card"><img src="dog-01.png" alt="ゆるい犬イラスト「どこらへんてぃーの」（ウォーターマーク入り）"></figure>
+          <figure class="card"><img src="dog-02.png" alt="ゆるい犬イラスト「ぷーです」（ウォーターマーク入り）"></figure>
+          <figure class="card"><img src="dog-03.png" alt="ゆるい犬イラスト「ぷーです(トイプー)」（ウォーターマーク入り）"></figure>
+          <figure class="card"><img src="dog-04.png" alt="ゆるい犬イラスト「ちわわせ」（ウォーターマーク入り）"></figure>
+          <figure class="card"><img src="dog-05.png" alt="ゆるい犬イラスト「さむえど」（ウォーターマーク入り）"></figure>
+          <figure class="card"><img src="dog-06.png" alt="ゆるい犬イラスト「ほめられたいあん」（ウォーターマーク入り）"></figure>
+          <figure class="card"><img src="dog-07.png" alt="ゆるい犬イラスト「びーぐるめ」（ウォーターマーク入り）"></figure>
         </div>
       </div>
       <div class="deck-nav">
         <span class="hint">SWIPE / TAP →</span>
-        <span class="dots" id="dogsDots"><span class="on"></span><span></span><span></span></span>
+        <span class="dots" id="dogsDots"></span>
       </div>
       <div class="dogs-cap">
         <span class="t"><a href="https://suzuri.jp/ai_make_dog" target="_blank" rel="noopener">AIがつくるゆるい犬</a></span>
@@ -199,7 +203,9 @@
   // dogs deck: overlapping cards, swipe flicks the top card to the back
   var deck = document.getElementById('dogsDeck');
   var cards = Array.prototype.slice.call(deck.children);
-  var dots = document.getElementById('dogsDots').children;
+  var dotsBox = document.getElementById('dogsDots');
+  cards.forEach(function(){ var d = document.createElement('span'); dotsBox.appendChild(d); });
+  var dots = dotsBox.children;
   var frontIdx = 0;
   function layout(animate){
     cards.forEach(function(card, i){
