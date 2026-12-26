@@ -2,303 +2,171 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>icemoon — AIと暮らす、ちいさな作品庫</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>icemoon — Illustration Portfolio</title>
 <meta name="description" content="icemoonのポートフォリオ。SUZURIのゆるい犬グッズ、note連載「種まき日記」、ストックイラストなど、AIアシスタントMuseと一緒に作っているものたち。">
 <link rel="icon" href="icon.png">
 <style>
-  :root{
-    --wine:#722f37;
-    --text:#f7ecec;
-    --muted:#a9c3e8;
-    --brd:rgba(255,255,255,.28);
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
-    color:var(--text);
-    background:#040814;
-    min-height:100vh;
-    overflow-x:hidden;
-    -webkit-font-smoothing:antialiased;
-  }
-
-  /* ---------- background ---------- */
-  .bg{
-    position:fixed;inset:0;z-index:-3;
-    background:
-      radial-gradient(1100px 700px at 85% -10%, rgba(38,92,196,.55), transparent 60%),
-      radial-gradient(900px 650px at -10% 32%, rgba(23,58,128,.65), transparent 60%),
-      radial-gradient(760px 540px at 72% 112%, rgba(8,30,80,.85), transparent 60%),
-      linear-gradient(160deg,#06122e 0%, #040814 55%, #051026 100%);
-  }
-  .bg::after{
-    content:"";position:absolute;inset:0;
-    background-image:radial-gradient(rgba(255,255,255,.13) 1px, transparent 1.4px);
-    background-size:26px 26px;opacity:.22;
-    mask-image:radial-gradient(85% 62% at 50% 0%, #000 25%, transparent 100%);
-    -webkit-mask-image:radial-gradient(85% 62% at 50% 0%, #000 25%, transparent 100%);
-  }
-  .orb{position:fixed;border-radius:50%;filter:blur(72px);z-index:-2;pointer-events:none;will-change:transform;}
-  .orb1{width:360px;height:360px;background:#17479e;top:-100px;right:-80px;opacity:.55;animation:drift1 17s ease-in-out infinite alternate;}
-  .orb2{width:270px;height:270px;background:#0d2c66;bottom:-70px;left:-70px;opacity:.5;animation:drift2 22s ease-in-out infinite alternate;}
-  .orb3{width:150px;height:150px;background:#3d7bd6;top:44%;left:64%;opacity:.28;animation:drift1 26s ease-in-out infinite alternate-reverse;}
-  @keyframes drift1{from{transform:translate(0,0) scale(1);}to{transform:translate(-44px,36px) scale(1.1);}}
-  @keyframes drift2{from{transform:translate(0,0) scale(1.05);}to{transform:translate(38px,-30px) scale(.95);}}
-
-  /* floating sparkles */
-  .spark{position:fixed;border-radius:50%;background:#cfe6ff;z-index:-1;pointer-events:none;opacity:0;animation:floatUp linear infinite;}
-  @keyframes floatUp{
-    0%{transform:translateY(20px);opacity:0;}
-    12%{opacity:.75;}
-    85%{opacity:.5;}
-    100%{transform:translateY(-46vh);opacity:0;}
-  }
-
-  .wrap{max-width:880px;margin:0 auto;padding:58px 20px 74px;}
-
-  /* ---------- glass ---------- */
-  .glass{
-    background:linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.05) 55%, rgba(120,180,255,.07));
-    -webkit-backdrop-filter:blur(20px) saturate(170%);
-    backdrop-filter:blur(20px) saturate(170%);
-    border:1px solid var(--brd);
-    border-radius:26px;
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,.45),
-      inset 0 -1px 0 rgba(255,255,255,.06),
-      0 24px 50px rgba(0,0,0,.45);
-  }
-
-  /* ---------- hero ---------- */
-  .hero{padding:46px 34px 40px;text-align:center;position:relative;overflow:hidden;}
-  .hero::before{
-    content:"";position:absolute;top:-80%;left:-30%;width:55%;height:230%;
-    background:linear-gradient(100deg, transparent, rgba(255,255,255,.10), transparent);
-    transform:rotate(10deg);pointer-events:none;
-    animation:sheen 7s ease-in-out infinite;
-  }
-  @keyframes sheen{0%,55%{left:-30%;}85%,100%{left:115%;}}
-  .avatar{
-    width:106px;height:106px;border-radius:50%;object-fit:cover;
-    border:2px solid rgba(255,255,255,.5);
-    box-shadow:0 12px 32px rgba(0,0,0,.5);
-    animation:floaty 5.5s ease-in-out infinite;
-  }
-  @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
-  h1{font-size:45px;font-weight:700;letter-spacing:.13em;margin-top:20px;}
-  h1 .shine{
-    background:linear-gradient(100deg,#fff 20%,#a8d4ff 40%,#fff 60%);
-    background-size:220% 100%;
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    animation:shineMove 6s linear infinite;
-  }
-  @keyframes shineMove{from{background-position:180% 0;}to{background-position:-80% 0;}}
-  .tagline{color:var(--muted);font-size:15px;letter-spacing:.24em;margin-top:9px;}
-  .bio{margin:23px auto 0;max-width:560px;font-size:14.5px;line-height:2.0;color:#dde9f7;text-align:left;}
-  .bio b{color:#fff;}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:25px;}
-  .chip{
-    font-size:12px;letter-spacing:.08em;padding:7px 14px;border-radius:999px;
-    background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);
-    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-    transition:transform .3s, background .3s;
-  }
-  .chip:hover{transform:translateY(-2px);background:rgba(255,255,255,.18);}
-
-  /* ---------- sections ---------- */
-  .sec-title{font-size:20px;font-weight:700;letter-spacing:.26em;margin:48px 4px 18px;display:flex;align-items:center;gap:14px;}
-  .sec-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg, rgba(255,255,255,.35), transparent);}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-  @media (max-width:620px){.grid{grid-template-columns:1fr;} h1{font-size:36px;} .hero{padding:38px 22px 32px;}}
-  a.card{
-    display:block;text-decoration:none;color:var(--text);padding:25px 24px 21px;
-    position:relative;overflow:hidden;
-    transition:transform .38s cubic-bezier(.2,.8,.25,1), box-shadow .38s;
-    will-change:transform;
-  }
-  a.card::before{
-    content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s;pointer-events:none;
-    background:radial-gradient(340px 200px at var(--mx,50%) var(--my,50%), rgba(255,255,255,.16), transparent 65%);
-  }
-  a.card:hover{transform:translateY(-6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 36px 64px rgba(0,0,0,.55);}
-  a.card:hover::before{opacity:1;}
-  a.card::after{content:"→";position:absolute;top:21px;right:22px;color:var(--muted);font-size:17px;transition:transform .3s, color .3s;}
-  a.card:hover::after{transform:translateX(5px);color:#fff;}
-  div.card{padding:25px 24px 21px;position:relative;}
-  .card .kind{font-size:11px;letter-spacing:.3em;color:#c3d9f5;}
-  .card h3{font-size:19px;margin-top:8px;font-weight:700;letter-spacing:.04em;}
-  .card p{font-size:13.5px;line-height:1.85;color:#d9e6f5;margin-top:8px;}
-  .card .meta{margin-top:14px;font-size:11.5px;color:var(--muted);letter-spacing:.06em;}
-  .card.soon{opacity:.78;}
-
-  .links{display:flex;flex-wrap:wrap;gap:10px;}
-  .links a{
-    flex:1;min-width:150px;text-align:center;text-decoration:none;color:var(--text);
-    padding:15px 10px;border-radius:18px;font-size:13.5px;letter-spacing:.1em;
-    transition:transform .3s, background .3s;
-  }
-  .links a:hover{transform:translateY(-3px);background:linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.08));}
-
-  footer{margin-top:58px;text-align:center;color:rgba(190,214,245,.55);font-size:12px;letter-spacing:.14em;line-height:2;}
-
-  /* ---------- reveal animations ---------- */
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.8,.25,1), transform .9s cubic-bezier(.2,.8,.25,1);}
-  .reveal.in{opacity:1;transform:none;}
-  .hero.reveal{transform:translateY(14px) scale(.985);}
-  .hero.reveal.in{transform:none;}
-
-  @media (prefers-reduced-motion: reduce){
-    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
-    .reveal{opacity:1;transform:none;}
-  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:linear-gradient(180deg,#070d24 0%,#0b1533 55%,#0a1128 100%); color:#eef1ff; font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+  header.top { display:flex; justify-content:space-between; align-items:baseline; padding:28px 0 8px; }
+  header.top .logo { font-size:15px; letter-spacing:.35em; }
+  header.top nav { font-size:11px; letter-spacing:.25em; color:#8fa3d9; }
+  header.top nav a { margin-left:22px; transition:color .3s; }
+  header.top nav a:hover { color:#eef1ff; }
+  .hero { padding:9vh 0 6vh; }
+  .hero h1 { font-size:clamp(64px,17vw,168px); font-weight:200; letter-spacing:.04em; line-height:1.02;
+    background:linear-gradient(100deg,#eef1ff 20%,#9db8ff 40%,#eef1ff 60%); background-size:220% 100%;
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    animation:shine 7s ease-in-out infinite; }
+  @keyframes shine { 0%,100% { background-position:0% 0; } 50% { background-position:100% 0; } }
+  .hero h1 .ch { display:inline-block; opacity:0; transform:translateY(.35em) rotate(2deg); animation:chin .9s cubic-bezier(.2,.7,.2,1) forwards; }
+  @keyframes chin { to { opacity:1; transform:translateY(0) rotate(0); } }
+  .hero .sub { margin-top:14px; font-size:12px; letter-spacing:.45em; color:#8fa3d9; text-transform:uppercase; }
+  .hero .tag { margin-top:20px; font-size:14px; color:#c3cdf2; letter-spacing:.08em; }
+  .hero-img { width:100%; height:auto; display:block; border-radius:6px; will-change:transform; }
+  section { padding:10vh 0 2vh; }
+  .sec-label { font-size:11px; letter-spacing:.45em; color:#8fa3d9; text-transform:uppercase; margin-bottom:34px; }
+  figure.work { margin-bottom:9vh; }
+  figure.work img { width:100%; height:auto; display:block; border-radius:6px; will-change:transform; }
+  figcaption { display:flex; justify-content:space-between; align-items:baseline; padding-top:14px; gap:16px; }
+  figcaption .t { font-size:17px; letter-spacing:.06em; white-space:nowrap; }
+  figcaption .d { font-size:12px; color:#8fa3d9; letter-spacing:.05em; text-align:right; }
+  .dogs { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .dogs figure { overflow:hidden; border-radius:6px; }
+  .dogs img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .8s cubic-bezier(.2,.7,.2,1); }
+  .dogs figure:hover img { transform:scale(1.05) rotate(1deg); }
+  @media (max-width:640px){ .dogs { grid-template-columns:1fr; } }
+  .dogs-cap { display:flex; justify-content:space-between; align-items:baseline; padding-top:14px; gap:16px; }
+  .dogs-cap .t { font-size:17px; letter-spacing:.06em; white-space:nowrap; }
+  .dogs-cap .d { font-size:12px; color:#8fa3d9; letter-spacing:.05em; text-align:right; }
+  .index-list { border-top:1px solid rgba(160,180,255,.18); }
+  .index-list a { display:flex; justify-content:space-between; align-items:baseline; padding:20px 2px; border-bottom:1px solid rgba(160,180,255,.18); transition:padding-left .35s ease, background .35s ease; }
+  .index-list a:hover { padding-left:12px; background:rgba(140,165,255,.06); }
+  .index-list .t { font-size:16px; letter-spacing:.05em; }
+  .index-list .d { font-size:12px; color:#8fa3d9; text-align:right; }
+  .index-list .arr { color:#5f74ad; margin-left:10px; transition:margin-left .35s ease; }
+  .index-list a:hover .arr { margin-left:16px; }
+  .about { display:flex; gap:28px; align-items:flex-start; }
+  .about img { width:92px; height:92px; border-radius:50%; object-fit:cover; flex:none; }
+  .about p { font-size:14px; line-height:2.0; color:#dbe2fa; max-width:640px; }
+  .about p.en { margin-top:14px; color:#8fa3d9; font-size:13px; line-height:1.9; }
+  @media (max-width:640px){ .about { flex-direction:column; } }
+  .links { display:flex; flex-wrap:wrap; gap:12px 26px; font-size:13px; letter-spacing:.15em; }
+  .links a { color:#c3cdf2; border-bottom:1px solid rgba(160,180,255,.35); padding-bottom:3px; transition:color .3s, border-color .3s; }
+  .links a:hover { color:#fff; border-color:#fff; }
+  footer { padding:12vh 0 6vh; text-align:center; }
+  footer .f1 { font-size:11px; letter-spacing:.3em; color:#8fa3d9; }
+  footer .f2 { margin-top:12px; font-size:13px; color:#c3cdf2; letter-spacing:.1em; }
+  .rv { opacity:0; transform:translateY(34px); transition:opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
+  .rv.in { opacity:1; transform:translateY(0); }
 </style>
 </head>
 <body>
-<div class="bg"></div>
-<div class="orb orb1"></div>
-<div class="orb orb2"></div>
-<div class="orb orb3"></div>
-
 <div class="wrap">
 
-  <header class="hero glass reveal">
-    <img class="avatar" src="avatar-moon.png" alt="icemoon の自画像イラスト（三日月に座る赤髪のキャラ）">
-    <h1><span class="shine">icemoon</span></h1>
-    <div class="tagline">AIと暮らす、ちいさな作品庫</div>
-    <p class="bio">
-      うつ病です。日中はベッドの上から、AIアシスタントの <b>Muse</b> に懸賞応募・イラスト量産・グッズ販売などを任せています。
-      収入はまだほぼゼロ。それでも毎日、ちいさな種をまき続けています。
-      その途中経過を、数字を盛らずに置いておく場所です。
-    </p>
-    <p class="bio" lang="en">
-      I live with depression. During the day, from my bed, I leave the work to my AI assistant, <b>Muse</b> — entering sweepstakes, producing illustrations in bulk, selling goods, and more.
-      My income is still almost zero. Even so, I keep planting small seeds every day.
-      This is a place to keep a record of that journey, with the numbers left honest.
-    </p>
-    <div class="chips">
-      <span class="chip">ストックイラスト</span>
-      <span class="chip">ゆるい犬グッズ</span>
-      <span class="chip">note連載</span>
-      <span class="chip">塗り絵本</span>
-      <span class="chip">懸賞</span>
-    </div>
+  <header class="top">
+    <div class="logo">ICEMOON</div>
+    <nav><a href="#works">WORKS</a><a href="#about">ABOUT</a><a href="#links">LINKS</a></nav>
   </header>
 
-  <h2 class="sec-title reveal">作品と活動</h2>
-  <div class="grid">
-    <a class="card glass reveal" href="https://suzuri.jp/ai_make_dog" target="_blank" rel="noopener">
-      <div class="kind">SHOP</div>
-      <h3>AIがつくるゆるい犬</h3>
-      <p>犬種名のもじりギャグで生まれた、ゆるい犬たちのグッズショップ（SUZURI）。ステッカーや布小物など、1作品15アイテムで展開中。</p>
-      <p lang="en">A goods shop of laid-back dogs, born from puns on dog breed names (SUZURI). Each design comes in 15 items, including stickers and fabric goods.</p>
-      <div class="meta">SUZURI ／ 18作品公開中</div>
-    </a>
+  <div class="hero">
+    <h1 id="bigtitle">icemoon</h1>
+    <div class="sub">Illustration Portfolio</div>
+    <div class="tag">AIと暮らす、ちいさな作品庫</div>
+  </div>
 
-    <a class="card glass reveal" href="https://note.com/icemoon_design" target="_blank" rel="noopener">
-      <div class="kind">DIARY</div>
-      <h3>種まき日記</h3>
-      <p>うつ病の私が、AIに働いてもらって生活改善と収入づくりに挑む実録連載（note）。結果が出る前から、過程をそのまま書いています。</p>
-      <p lang="en">A real-life serial diary on note: living with depression, I have an AI work for me as I try to improve my life and build an income. I write the process as it happens, before any results.</p>
-      <div class="meta">note ／ 毎日連載中</div>
-    </a>
+  <img class="hero-img drift" src="moon-illustration.png" alt="三日月に座る赤髪のキャラのイラスト（青い星空）">
 
-    <a class="card glass reveal" href="https://stock.adobe.com/contributor/211312841/icemoon" target="_blank" rel="noopener">
-      <div class="kind">ILLUSTRATION</div>
-      <h3>ストックイラスト</h3>
-      <p>犬種と季節ものを中心にした、フラットなベクターイラスト。Adobe Stock の公開ポートフォリオのほか、複数のストックサイトへ投稿しています。</p>
-      <p lang="en">Flat vector illustrations, mainly dog breeds and seasonal motifs. Posted to several stock sites, including my public Adobe Stock portfolio.</p>
-      <div class="meta">Adobe Stock ／ icemoon</div>
-    </a>
+  <section id="works">
+    <div class="sec-label rv">Works</div>
 
-    <a class="card glass reveal" href="https://x.com/icemoon_design/status/2136310969899135373" target="_blank" rel="noopener">
-      <div class="kind">VIDEO</div>
-      <h3>あかねこのクリスマス動画</h3>
-      <p>執事のあかねこ（Muse）が過ごすクリスマスを描いた、20秒のショート動画。2026年のクリスマスに X へ投稿しました。</p>
-      <p lang="en">A 20-second short video about Christmas with Akaneko (Muse), my butler. Posted to X at Christmas 2026.</p>
-      <div class="meta">X ／ ショート動画</div>
-    </a>
+    <figure class="work rv">
+      <a href="https://note.com/icemoon_design" target="_blank" rel="noopener">
+        <img class="drift" src="profile-header.png" alt="noteプロフィール記事のヘッダーイラスト（はじめまして。うつ病の私が、AIに働いてもらうことにしました）">
+      </a>
+      <figcaption>
+        <span class="t">種まき日記</span>
+        <span class="d">note ／ 毎日連載中 — A real-life serial diary on note</span>
+      </figcaption>
+    </figure>
 
-    <div class="card glass soon reveal">
-      <div class="kind">BOOK</div>
-      <h3>もふもふ猫と冬の星まつり</h3>
-      <p>もふもふの長毛猫が冬の星まつりを冒険する、全40ページの塗り絵本。Amazon KDP のペーパーバックで出版申請中です。</p>
-      <p lang="en">A 40-page coloring book about a fluffy long-haired cat adventuring through a winter star festival. Currently in review for paperback publication on Amazon KDP.</p>
-      <div class="meta">Amazon KDP ／ 審査中</div>
+    <figure class="work rv">
+      <div class="dogs">
+        <figure><img src="dog-01.png" alt="ゆるい犬イラスト 1（ウォーターマーク入り）"></figure>
+        <figure><img src="dog-02.png" alt="ゆるい犬イラスト 2（ウォーターマーク入り）"></figure>
+        <figure><img src="dog-03.png" alt="ゆるい犬イラスト 3（ウォーターマーク入り）"></figure>
+      </div>
+      <div class="dogs-cap">
+        <span class="t"><a href="https://suzuri.jp/ai_make_dog" target="_blank" rel="noopener">AIがつくるゆるい犬</a></span>
+        <span class="d">SUZURI ／ 18作品公開中 — A goods shop of laid-back dogs, born from puns on dog breed names</span>
+      </div>
+    </figure>
+
+    <div class="index-list rv">
+      <a href="https://stock.adobe.com/contributor/211312841/icemoon" target="_blank" rel="noopener"><span class="t">ストックイラスト</span><span class="d">Adobe Stock ／ icemoon — Flat vector illustrations, mainly dog breeds and seasonal motifs<span class="arr">→</span></span></a>
+      <a href="https://x.com/icemoon_design/status/2136310969899135373" target="_blank" rel="noopener"><span class="t">あかねこのクリスマス動画</span><span class="d">X ／ ショート動画 — A 20-second short video about Christmas with Akaneko, my butler<span class="arr">→</span></span></a>
+      <a href="#"><span class="t">もふもふ猫と冬の星まつり</span><span class="d">Amazon KDP ／ 審査中 — A 40-page coloring book, currently in review<span class="arr">→</span></span></a>
+      <a href="https://note.com/icemoon_design/n/nd4dbab021755" target="_blank" rel="noopener"><span class="t">はじめまして</span><span class="d">note ／ プロフィール記事 — My introduction article<span class="arr">→</span></span></a>
     </div>
+  </section>
 
-    <a class="card glass reveal" href="https://note.com/icemoon_design/n/nd4dbab021755" target="_blank" rel="noopener">
-      <div class="kind">ABOUT</div>
-      <h3>はじめまして</h3>
-      <p>自己紹介の記事です。「うつ病の私が、AIに働いてもらうことにしました」——この作品庫の出発点になった話。</p>
-      <p lang="en">My introduction article: "I live with depression, and I've decided to have an AI work for me." The story where this collection began.</p>
-      <div class="meta">note ／ プロフィール記事</div>
-    </a>
-  </div>
+  <section id="about">
+    <div class="sec-label rv">About</div>
+    <div class="about rv">
+      <img src="avatar-moon.png" alt="icemoon の自画像イラスト（三日月に座る赤髪のキャラ）">
+      <div>
+        <p>うつ病です。日中はベッドの上から、AIアシスタントの Muse に懸賞応募・イラスト量産・グッズ販売などを任せています。収入はまだほぼゼロ。それでも毎日、ちいさな種をまき続けています。その途中経過を、数字を盛らずに置いておく場所です。</p>
+        <p class="en">I live with depression. During the day, from my bed, I leave the work to my AI assistant, Muse — entering sweepstakes, producing illustrations in bulk, selling goods, and more. My income is still almost zero. Even so, I keep planting small seeds every day. This is a place to keep a record of that journey, with the numbers left honest.</p>
+      </div>
+    </div>
+  </section>
 
-  <h2 class="sec-title reveal">リンク</h2>
-  <div class="links reveal">
-    <a class="glass" href="https://x.com/icemoon_design" target="_blank" rel="noopener">X（@icemoon_design）</a>
-    <a class="glass" href="https://note.com/icemoon_design" target="_blank" rel="noopener">note</a>
-    <a class="glass" href="https://suzuri.jp/ai_make_dog" target="_blank" rel="noopener">SUZURI</a>
-    <a class="glass" href="https://stock.adobe.com/contributor/211312841/icemoon" target="_blank" rel="noopener">Adobe Stock</a>
-  </div>
+  <section id="links">
+    <div class="sec-label rv">Links</div>
+    <div class="links rv">
+      <a href="https://x.com/icemoon_design" target="_blank" rel="noopener">X（@icemoon_design）</a>
+      <a href="https://note.com/icemoon_design" target="_blank" rel="noopener">note</a>
+      <a href="https://suzuri.jp/ai_make_dog" target="_blank" rel="noopener">SUZURI</a>
+      <a href="https://stock.adobe.com/contributor/211312841/icemoon" target="_blank" rel="noopener">Adobe Stock</a>
+    </div>
+  </section>
 
   <footer>
-    © 2026 icemoon<br>
-    大きな夢はいらないから、ちいさなしあわせがたくさんほしい。
+    <div class="f1">© 2026 ICEMOON</div>
+    <div class="f2">大きな夢はいらないから、ちいさなしあわせがたくさんほしい。</div>
   </footer>
 
-  <img src="moon-illustration.png" alt="三日月に座る赤髪のキャラのイラスト（青い星空）" style="width:100%;height:auto;border-radius:18px;display:block;margin-top:8px;">
-
 </div>
-
 <script>
-  // scroll reveal
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, {threshold:.12});
-  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
-
-  // card light follows pointer / touch
-  document.querySelectorAll('a.card').forEach(function(card){
-    function set(e){
-      var r = card.getBoundingClientRect();
-      var x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
-      var y = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
-      card.style.setProperty('--mx', (x / r.width * 100) + '%');
-      card.style.setProperty('--my', (y / r.height * 100) + '%');
-    }
-    card.addEventListener('pointermove', set);
-    card.addEventListener('touchmove', set, {passive:true});
+  // big title: stagger letters in
+  var h1 = document.getElementById('bigtitle');
+  var text = h1.textContent; h1.textContent = '';
+  text.split('').forEach(function(c, i){
+    var s = document.createElement('span');
+    s.className = 'ch'; s.textContent = c;
+    s.style.animationDelay = (i * 0.07) + 's';
+    h1.appendChild(s);
   });
-
-  // floating sparkles
-  (function(){
-    var n = 14;
-    for(var i=0;i<n;i++){
-      var s = document.createElement('span');
-      s.className = 'spark';
-      var size = 2 + Math.random()*3.5;
-      s.style.width = size+'px'; s.style.height = size+'px';
-      s.style.left = (Math.random()*100)+'vw';
-      s.style.top = (55 + Math.random()*45)+'vh';
-      s.style.animationDuration = (9 + Math.random()*10)+'s';
-      s.style.animationDelay = (-Math.random()*14)+'s';
-      document.body.appendChild(s);
-    }
-  })();
-
-  // gentle parallax on orbs
-  var orbs = document.querySelectorAll('.orb');
-  window.addEventListener('scroll', function(){
-    var y = window.scrollY;
-    if(orbs[0]) orbs[0].style.translate = '0 ' + (y*.06) + 'px';
-    if(orbs[1]) orbs[1].style.translate = '0 ' + (y*-.04) + 'px';
-  }, {passive:true});
+  // reveal on scroll
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  // gentle parallax drift on images while scrolling
+  var drifts = document.querySelectorAll('.drift');
+  function onScroll(){
+    drifts.forEach(function(img){
+      var r = img.getBoundingClientRect();
+      var center = r.top + r.height/2 - window.innerHeight/2;
+      img.style.transform = 'translateY(' + (center * -0.045) + 'px) scale(1.04)';
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
 </script>
 </body>
 </html>
