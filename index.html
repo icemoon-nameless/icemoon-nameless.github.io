@@ -88,9 +88,6 @@
 
   /* === Motions 2026-12-28: 47 Badge Pop / 30 Bottom Sheet / 22 Tab Stretch / 41 Toast+Copy / 56 Day to Night === */
   /* 47 Badge Pop (240ms) */
-  .badge { display:inline-flex; align-items:center; vertical-align:middle; margin-left:10px; padding:3px 9px; border-radius:999px; background:#ffe9a8; color:#0b1533; font-size:10px; font-weight:700; letter-spacing:.18em; line-height:1.4; box-shadow:0 4px 14px rgba(255,233,168,.35); transform-origin:center; }
-  .badge.pop { animation:badgePop .24s cubic-bezier(.2,.7,.3,1.4); }
-  @keyframes badgePop { 0%{transform:scale(1)} 40%{transform:scale(1.32)} 100%{transform:scale(1)} }
   /* header controls */
   .top-actions { display:flex; align-items:center; gap:14px; }
   /* 22 Tab Stretch (330ms) */
@@ -117,7 +114,6 @@
   body.day #dnToggle { border-color:rgba(40,60,120,.35); background:rgba(255,255,255,.5); }
   body.day #dnToggle .cover { fill:#fdf6d8; }
   body.day #tabUnderline { background:#d97706; }
-  body.day .badge { background:#16204a; color:#ffe9a8; }
   /* detail buttons */
   .detail-btn { margin-top:12px; font-size:11px; letter-spacing:.22em; padding:9px 16px; border-radius:999px; border:1px solid rgba(160,180,255,.45); background:rgba(140,165,255,.08); color:#c3cdf2; cursor:pointer; }
   body.day .detail-btn { color:#2b3a66; border-color:rgba(40,60,120,.35); }
@@ -170,7 +166,7 @@
         <img class="float-a" src="profile-header.png" alt="noteプロフィール記事のヘッダーイラスト（はじめまして。うつ病の私が、AIに働いてもらうことにしました）">
       </a>
       <figcaption>
-        <span class="t">種まき日記</span><span class="badge" id="newBadge">NEW</span>
+        <span class="t">種まき日記</span>
         <span class="d">note ／ 毎日連載中 — A real-life serial diary on note</span>
       </figcaption>
       <button class="detail-btn" type="button" data-sheet-title="種まき日記" data-sheet-body="noteで毎日連載中の実録日記。うつ病の私がAIアシスタント Muse に働いてもらいながら、生活改善と収入づくりに取り組む過程を、結果が出る前から書いています。" data-sheet-url="https://note.com/icemoon_design" data-sheet-label="noteで読む →">詳細を見る</button>
@@ -200,9 +196,9 @@
     </figure>
 
     <div class="index-list rv">
-      <a href="https://stock.adobe.com/contributor/211312841/icemoon" target="_blank" rel="noopener" data-sheet-title="ストックイラスト" data-sheet-body="Adobe Stock（クリエイター名 icemoon）で公開中の、犬種と季節モチーフを中心としたフラットなベクターイラストです。" data-sheet-label="Adobe Stockを開く →"><span class="t">ストックイラスト</span><span class="badge">NEW</span><span class="d">Adobe Stock ／ icemoon — Flat vector illustrations, mainly dog breeds and seasonal motifs<span class="arr">→</span></span></a>
+      <a href="https://stock.adobe.com/contributor/211312841/icemoon" target="_blank" rel="noopener" data-sheet-title="ストックイラスト" data-sheet-body="Adobe Stock（クリエイター名 icemoon）で公開中の、犬種と季節モチーフを中心としたフラットなベクターイラストです。" data-sheet-label="Adobe Stockを開く →"><span class="t">ストックイラスト</span><span class="d">Adobe Stock ／ icemoon — Flat vector illustrations, mainly dog breeds and seasonal motifs<span class="arr">→</span></span></a>
       <a href="https://x.com/icemoon_design/status/2136310969899135373" target="_blank" rel="noopener"><span class="t">あかねこのクリスマス動画</span><span class="d">X ／ ショート動画 — A 20-second short video about Christmas with Akaneko, my butler<span class="arr">→</span></span></a>
-      <a href="https://www.amazon.com/dp/B0HXW1FCN5" target="_blank" rel="noopener" data-sheet-title="もふもふ猫と冬の星まつり" data-sheet-body="Amazon KDPで販売中の塗り絵本。全40ページ、もふもふ長毛猫が冬の星まつりを冒険します。販売中です。" data-sheet-label="Amazonで見る →"><span class="t">もふもふ猫と冬の星まつり</span><span class="badge">NEW</span><span class="d">Amazon KDP ／ 販売中 — The Fluffy Cat &amp; the Winter Star Festival, a 40-page coloring book, now on sale<span class="arr">→</span></span></a>
+      <a href="https://www.amazon.com/dp/B0HXW1FCN5" target="_blank" rel="noopener" data-sheet-title="もふもふ猫と冬の星まつり" data-sheet-body="Amazon KDPで販売中の塗り絵本。全40ページ、もふもふ長毛猫が冬の星まつりを冒険します。販売中です。" data-sheet-label="Amazonで見る →"><span class="t">もふもふ猫と冬の星まつり</span><span class="d">Amazon KDP ／ 販売中 — The Fluffy Cat &amp; the Winter Star Festival, a 40-page coloring book, now on sale<span class="arr">→</span></span></a>
       <a href="https://note.com/icemoon_design/n/nd4dbab021755" target="_blank" rel="noopener"><span class="t">はじめまして</span><span class="d">note ／ プロフィール記事 — My introduction article<span class="arr">→</span></span></a>
     </div>
   </section>
@@ -347,15 +343,6 @@
   });
 
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* 47 Badge Pop */
-  function popBadge(el, newText){
-    if(!el) return;
-    if(reducedMotion){ if(newText!=null) el.textContent=newText; return; }
-    el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
-    if(newText!=null){ setTimeout(function(){ el.textContent=newText; }, 120); }
-  }
-  var newBadge = document.getElementById('newBadge');
-  setTimeout(function(){ popBadge(newBadge, 'NEW'); }, 700);
 
   /* 30 Bottom Sheet */
   var sheet = document.getElementById('bottomSheet'), backdrop = document.getElementById('sheetBackdrop');
