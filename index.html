@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>icemoon — Illustration Portfolio</title>
+<meta name="description" content="icemoonのポートフォリオ。SUZURIのゆるい犬グッズ、note連載「種まき日記」、ストックイラストなど、AIアシスタントMuseと一緒に作っているものたち。">
+<link rel="icon" href="icon.png">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:linear-gradient(180deg,#070d24 0%,#0b1533 55%,#0a1128 100%); color:#eef1ff; font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; position:relative; z-index:1; }
+  /* floating sparkles across the whole page */
+  #stars { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  #stars span { position:absolute; bottom:-4vh; color:#ffe9a8; opacity:0; animation:rise linear infinite; text-shadow:0 0 8px rgba(255,233,168,.8); }
+  @keyframes rise { 0% { transform:translateY(0) rotate(0deg); opacity:0; } 12% { opacity:.95; } 85% { opacity:.7; } 100% { transform:translateY(-112vh) rotate(300deg); opacity:0; } }
+  .burst { position:fixed; pointer-events:none; z-index:50; color:#ffe9a8; font-size:18px; animation:burst .9s ease-out forwards; text-shadow:0 0 10px rgba(255,233,168,.9); }
+  @keyframes burst { 0% { transform:translate(0,0) scale(.6); opacity:1; } 100% { transform:translate(var(--dx),var(--dy)) scale(1.5) rotate(160deg); opacity:0; } }
+  header.top { display:flex; justify-content:space-between; align-items:baseline; padding:28px 0 8px; }
+  header.top .logo { font-size:15px; letter-spacing:.35em; display:inline-block; animation:bob 3.2s ease-in-out infinite; }
+  header.top nav { font-size:11px; letter-spacing:.25em; color:#8fa3d9; }
+  header.top nav a { margin-left:22px; display:inline-block; transition:color .3s, transform .3s; }
+  header.top nav a:hover { color:#eef1ff; transform:translateY(-2px) rotate(-2deg); }
+  @keyframes bob { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-6px); } }
+  @keyframes sway { 0%,100% { transform:rotate(-1.2deg) translateY(0); } 50% { transform:rotate(1.2deg) translateY(-8px); } }
+  .hero { padding:8vh 0 5vh; }
+  .hero h1 { font-size:clamp(64px,17vw,168px); font-weight:200; letter-spacing:.04em; line-height:1.05;
+    background:linear-gradient(100deg,#eef1ff 20%,#9db8ff 40%,#ffe9a8 50%,#eef1ff 60%); background-size:220% 100%;
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    animation:shine 5s ease-in-out infinite; }
+  @keyframes shine { 0%,100% { background-position:0% 0; } 50% { background-position:100% 0; } }
+  .hero h1 .ch { display:inline-block; opacity:0; animation:chin .8s cubic-bezier(.2,.7,.2,1) forwards, wave 2.6s ease-in-out infinite; background:linear-gradient(100deg,#eef1ff 20%,#9db8ff 40%,#ffe9a8 50%,#eef1ff 60%); background-size:220% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:#eef1ff; }
+  body.day .hero h1 .ch { background:linear-gradient(100deg,#16204a 20%,#4a6fd4 40%,#d97706 50%,#16204a 60%); background-size:220% 100%; -webkit-background-clip:text; background-clip:text; color:#16204a; }
+  @keyframes chin { from { opacity:0; transform:translateY(.4em) rotate(4deg); } to { opacity:1; transform:translateY(0) rotate(0); } }
+  @keyframes wave { 0%,100% { transform:translateY(0) rotate(0deg); } 30% { transform:translateY(-.09em) rotate(-2deg); } 60% { transform:translateY(.03em) rotate(1.5deg); } }
+  .hero .sub { margin-top:14px; font-size:12px; letter-spacing:.45em; color:#8fa3d9; text-transform:uppercase; display:inline-block; animation:bob 4s ease-in-out infinite; }
+  .hero .tag { margin-top:20px; font-size:14px; color:#c3cdf2; letter-spacing:.08em; }
+  .hero .tag .hl { color:#ffe9a8; display:inline-block; animation:bob 2.2s ease-in-out infinite; }
+  .hero-img { width:100%; height:auto; display:block; border-radius:6px; cursor:pointer; animation:sway 7s ease-in-out infinite; box-shadow:0 18px 50px rgba(0,0,0,.45); }
+  section { padding:9vh 0 2vh; }
+  .sec-label { font-size:11px; letter-spacing:.45em; color:#8fa3d9; text-transform:uppercase; margin-bottom:34px; display:inline-block; animation:bob 3.6s ease-in-out infinite; }
+  figure.work { margin-bottom:9vh; }
+  figure.work > a img, figure.work > img { width:100%; height:auto; display:block; border-radius:6px; box-shadow:0 14px 40px rgba(0,0,0,.4); }
+  .float-a { animation:sway 8s ease-in-out infinite; }
+  figcaption { display:flex; justify-content:space-between; align-items:baseline; padding-top:14px; gap:16px; }
+  figcaption .t { font-size:17px; letter-spacing:.06em; white-space:nowrap; }
+  figcaption .d { font-size:12px; color:#8fa3d9; letter-spacing:.05em; text-align:right; }
+  .deck-wrap { animation:sway 8s ease-in-out infinite; }
+  .deck { position:relative; width:min(430px,88%); margin:6px auto 0; aspect-ratio:4/3.4; touch-action:pan-y; }
+  .deck .card { position:absolute; inset:0; border-radius:10px; overflow:hidden; box-shadow:0 16px 38px rgba(0,0,0,.5); border:1px solid rgba(200,215,255,.22); transition:transform .45s cubic-bezier(.25,.9,.3,1.15), opacity .35s ease; will-change:transform; background:#0d1735; }
+  .deck .card img { width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; }
+  .deck .card.top { cursor:grab; }
+  .deck-nav { display:flex; align-items:center; justify-content:center; gap:14px; margin-top:20px; }
+  .deck-nav .hint { font-size:11px; letter-spacing:.3em; color:#5f74ad; animation:nudge 1.6s ease-in-out infinite; }
+  .dots { display:flex; gap:8px; }
+  .dots span { width:8px; height:8px; border-radius:50%; background:#3a4a7d; transition:background .3s, transform .3s; }
+  .dots span.on { background:#ffe9a8; transform:scale(1.35); }
+  @keyframes hop { 0% { transform:translateY(0) rotate(0); } 35% { transform:translateY(-14px) rotate(-2deg) scale(1.04); } 70% { transform:translateY(2px) rotate(1deg); } 100% { transform:translateY(0); } }
+  .dogs-cap { display:flex; justify-content:space-between; align-items:baseline; padding-top:14px; gap:16px; }
+  .dogs-cap .t { font-size:17px; letter-spacing:.06em; white-space:nowrap; }
+  .dogs-cap .d { font-size:12px; color:#8fa3d9; letter-spacing:.05em; text-align:right; }
+  .index-list { border-top:1px solid rgba(160,180,255,.18); }
+  .index-list a { display:flex; justify-content:space-between; align-items:baseline; padding:20px 2px; border-bottom:1px solid rgba(160,180,255,.18); transition:padding-left .35s ease, background .35s ease; }
+  .index-list a:hover { padding-left:14px; background:rgba(140,165,255,.07); }
+  .index-list .t { font-size:16px; letter-spacing:.05em; display:inline-block; }
+  .index-list a:hover .t { animation:hop .5s ease; }
+  .index-list .d { font-size:12px; color:#8fa3d9; text-align:right; }
+  .index-list .arr { color:#ffe9a8; margin-left:10px; display:inline-block; animation:nudge 1.6s ease-in-out infinite; }
+  @keyframes nudge { 0%,100% { transform:translateX(0); } 50% { transform:translateX(5px); } }
+  .about { display:flex; gap:28px; align-items:flex-start; }
+  .about img { width:92px; height:92px; border-radius:50%; object-fit:cover; flex:none; animation:sway 6s ease-in-out infinite; box-shadow:0 10px 26px rgba(0,0,0,.45); }
+  .about p { font-size:14px; line-height:2.0; color:#dbe2fa; max-width:640px; }
+  .about p.en { margin-top:14px; color:#8fa3d9; font-size:13px; line-height:1.9; }
+  @media (max-width:640px){ .about { flex-direction:column; } }
+  .links { display:flex; flex-wrap:wrap; gap:12px 26px; font-size:13px; letter-spacing:.15em; }
+  .links a { color:#c3cdf2; border-bottom:1px solid rgba(160,180,255,.35); padding-bottom:3px; display:inline-block; transition:color .3s, border-color .3s, transform .3s; }
+  .links a:hover { color:#fff; border-color:#ffe9a8; transform:translateY(-3px) rotate(-1.5deg); }
+  footer { padding:11vh 0 6vh; text-align:center; }
+  footer .f1 { font-size:11px; letter-spacing:.3em; color:#8fa3d9; }
+  footer .f2 { margin-top:12px; font-size:13px; color:#c3cdf2; letter-spacing:.1em; display:inline-block; animation:bob 4.4s ease-in-out infinite; }
+  .rv { opacity:0; transform:translateY(46px) rotate(1.2deg) scale(.97); transition:opacity .9s ease, transform .9s cubic-bezier(.2,.9,.3,1.2); }
+  .rv.in { opacity:1; transform:translateY(0) rotate(0) scale(1); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:.01s !important; animation-iteration-count:1 !important; transition-duration:.01s !important; }
+  }
+
+  /* === Motions 2026-12-28: 47 Badge Pop / 30 Bottom Sheet / 22 Tab Stretch / 41 Toast+Copy / 56 Day to Night === */
+  /* 47 Badge Pop (240ms) */
+  .badge { display:inline-flex; align-items:center; vertical-align:middle; margin-left:10px; padding:3px 9px; border-radius:999px; background:#ffe9a8; color:#0b1533; font-size:10px; font-weight:700; letter-spacing:.18em; line-height:1.4; box-shadow:0 4px 14px rgba(255,233,168,.35); transform-origin:center; }
+  .badge.pop { animation:badgePop .24s cubic-bezier(.2,.7,.3,1.4); }
+  @keyframes badgePop { 0%{transform:scale(1)} 40%{transform:scale(1.32)} 100%{transform:scale(1)} }
+  /* header controls */
+  .top-actions { display:flex; align-items:center; gap:14px; }
+  /* 22 Tab Stretch (330ms) */
+  header.top nav { position:relative; padding-bottom:8px; }
+  header.top nav a.active { color:#eef1ff; }
+  #tabUnderline { position:absolute; left:0; bottom:0; height:2px; width:0; background:#ffe9a8; border-radius:2px; pointer-events:none; }
+  /* 56 Day to Night (450ms) */
+  #dnToggle { width:42px; height:42px; border-radius:50%; border:1px solid rgba(160,180,255,.4); background:rgba(140,165,255,.08); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:0; }
+  #dnToggle svg { width:26px; height:26px; overflow:visible; }
+  #dnToggle .rays line { stroke:#ffe9a8; stroke-width:2; stroke-linecap:round; transform-origin:12px 12px; transition:transform .45s ease, opacity .45s ease; }
+  #dnToggle .sunCore { fill:#ffe9a8; transition:fill .45s ease; }
+  #dnToggle .cover { fill:#0b1533; transition:transform .45s cubic-bezier(.3,.7,.3,1); transform:translate(7px,-5px); }
+  body.day #dnToggle .cover { transform:translate(22px,-14px); }
+  body.day #dnToggle .rays line { opacity:1; transform:scale(1); }
+  #dnToggle .rays line { opacity:0; transform:scale(.35); }
+  body.day { background:linear-gradient(180deg,#fdf6d8 0%,#dbeafe 55%,#eef4ff 100%); color:#16204a; }
+  body.day header.top nav, body.day .sec-label, body.day figcaption .d, body.day .dogs-cap .d, body.day .index-list .d, body.day .about p.en, body.day footer .f1 { color:#5a6b9a; }
+  body.day header.top nav a.active, body.day header.top nav a:hover { color:#16204a; }
+  body.day .hero .tag, body.day .about p, body.day footer .f2, body.day .links a { color:#2b3a66; }
+  body.day .hero h1 { background:linear-gradient(100deg,#16204a 20%,#4a6fd4 40%,#d97706 50%,#16204a 60%); background-size:220% 100%; -webkit-background-clip:text; background-clip:text; }
+  body.day .index-list, body.day .index-list a { border-color:rgba(40,60,120,.22); }
+  body.day .index-list a:hover { background:rgba(74,111,212,.08); }
+  body.day #stars span { color:#d97706; text-shadow:none; opacity:0; }
+  body.day #dnToggle { border-color:rgba(40,60,120,.35); background:rgba(255,255,255,.5); }
+  body.day #dnToggle .cover { fill:#fdf6d8; }
+  body.day #tabUnderline { background:#d97706; }
+  body.day .badge { background:#16204a; color:#ffe9a8; }
+  /* detail buttons */
+  .detail-btn { margin-top:12px; font-size:11px; letter-spacing:.22em; padding:9px 16px; border-radius:999px; border:1px solid rgba(160,180,255,.45); background:rgba(140,165,255,.08); color:#c3cdf2; cursor:pointer; }
+  body.day .detail-btn { color:#2b3a66; border-color:rgba(40,60,120,.35); }
+  /* 30 Bottom Sheet (drag correction 340ms) */
+  #sheetBackdrop { position:fixed; inset:0; background:rgba(3,6,18,.55); opacity:0; pointer-events:none; transition:opacity .34s ease; z-index:80; }
+  #sheetBackdrop.open { opacity:1; pointer-events:auto; }
+  #bottomSheet { position:fixed; left:0; right:0; bottom:0; z-index:90; max-width:680px; margin:0 auto; background:#101b3d; color:#eef1ff; border-radius:20px 20px 0 0; box-shadow:0 -18px 50px rgba(0,0,0,.5); transform:translateY(105%); transition:transform .34s cubic-bezier(.25,.9,.3,1); max-height:84vh; overflow-y:auto; touch-action:none; }
+  body.day #bottomSheet { background:#ffffff; color:#16204a; }
+  #bottomSheet.open { transform:translateY(0); }
+  #bottomSheet.dragging { transition:none; }
+  .sheet-handle-zone { padding:14px 20px 6px; cursor:grab; text-align:center; }
+  .sheet-handle { width:44px; height:5px; border-radius:99px; background:rgba(180,195,255,.5); display:inline-block; }
+  .sheet-body { padding:6px 24px 30px; }
+  .sheet-body h3 { font-size:20px; letter-spacing:.05em; margin-bottom:10px; }
+  .sheet-body p { font-size:14px; line-height:1.9; color:#c3cdf2; }
+  body.day .sheet-body p { color:#3a4a75; }
+  .sheet-body a.open-link { display:inline-block; margin-top:18px; padding:11px 20px; border-radius:999px; background:#ffe9a8; color:#0b1533; font-size:13px; letter-spacing:.12em; font-weight:700; }
+  .sheet-close { float:right; border:none; background:transparent; color:inherit; font-size:20px; cursor:pointer; padding:4px 8px; }
+  /* 41 Toast (320ms) + copy button */
+  .copy-btn { font-size:12px; letter-spacing:.15em; padding:10px 18px; border-radius:999px; border:1px solid rgba(160,180,255,.45); background:rgba(140,165,255,.08); color:#c3cdf2; cursor:pointer; }
+  body.day .copy-btn { color:#2b3a66; }
+  #toast { position:fixed; left:50%; bottom:26px; transform:translate(-50%,120px); z-index:100; background:#ffe9a8; color:#0b1533; padding:12px 20px; border-radius:999px; font-size:13px; letter-spacing:.08em; font-weight:700; box-shadow:0 12px 34px rgba(0,0,0,.4); transition:transform .32s cubic-bezier(.25,.9,.3,1), opacity .32s ease; opacity:0; display:flex; gap:8px; align-items:center; }
+  #toast.show { transform:translate(-50%,0); opacity:1; }
+  #toast .check { display:inline-flex; width:20px; height:20px; border-radius:50%; background:#0b1533; color:#ffe9a8; align-items:center; justify-content:center; font-size:12px; }
+
+</style>
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="top">
+    <div class="logo">ICEMOON</div>
+    <div class="top-actions"><nav id="mainNav"><a href="#works" data-tab="works" class="active">WORKS</a><a href="#about" data-tab="about">ABOUT</a><a href="#links" data-tab="links">LINKS</a><span id="tabUnderline"></span></nav><button id="dnToggle" type="button" aria-label="昼と夜を切り替える" title="昼 / 夜"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="rays"><line x1="12" y1="1" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="23"/><line x1="1" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="23" y2="12"/><line x1="4.2" y1="4.2" x2="6.3" y2="6.3"/><line x1="17.7" y1="17.7" x2="19.8" y2="19.8"/><line x1="19.8" y1="4.2" x2="17.7" y2="6.3"/><line x1="6.3" y1="17.7" x2="4.2" y2="19.8"/></g><circle class="sunCore" cx="12" cy="12" r="5.2"/><circle class="cover" cx="12" cy="12" r="5.4"/></svg></button></div>
+  </header>
+
+  <div class="hero">
+    <h1 id="bigtitle">icemoon</h1>
+    <div><span class="sub">Illustration Portfolio</span></div>
+    <div class="tag">AIと暮らす、<span class="hl">ちいさな</span>作品庫</div>
+  </div>
+
+  <img class="hero-img" id="heroImg" src="moon-illustration.png" alt="三日月に座る赤髪のキャラのイラスト（青い星空）">
+
+  <section id="works">
+    <div class="sec-label rv">Works</div>
+
+    <figure class="work rv">
+      <a href="https://note.com/icemoon_design" target="_blank" rel="noopener">
+        <img class="float-a" src="profile-header.png" alt="noteプロフィール記事のヘッダーイラスト（はじめまして。うつ病の私が、AIに働いてもらうことにしました）">
+      </a>
+      <figcaption>
+        <span class="t">種まき日記</span><span class="badge" id="newBadge">NEW</span>
+        <span class="d">note ／ 毎日連載中 — A real-life serial diary on note</span>
+      </figcaption>
+      <button class="detail-btn" type="button" data-sheet-title="種まき日記" data-sheet-body="noteで毎日連載中の実録日記。うつ病の私がAIアシスタント Muse に働いてもらいながら、生活改善と収入づくりに取り組む過程を、結果が出る前から書いています。" data-sheet-url="https://note.com/icemoon_design" data-sheet-label="noteで読む →">詳細を見る</button>
+    </figure>
+
+    <figure class="work rv">
+      <div class="deck-wrap">
+        <div class="deck" id="dogsDeck">
+          <figure class="card"><img src="dog-01.png" alt="ゆるい犬イラスト「どこらへんてぃーの」（ウォーターマーク入り）"></figure>
+          <figure class="card"><img src="dog-02.png" alt="ゆるい犬イラスト「ぷーです」（ウォーターマーク入り）"></figure>
+          <figure class="card"><img src="dog-03.png" alt="ゆるい犬イラスト「ぷーです(トイプー)」（ウォーターマーク入り）"></figure>
+          <figure class="card"><img src="dog-04.png" alt="ゆるい犬イラスト「ちわわせ」（ウォーターマーク入り）"></figure>
+          <figure class="card"><img src="dog-05.png" alt="ゆるい犬イラスト「さむえど」（ウォーターマーク入り）"></figure>
+          <figure class="card"><img src="dog-06.png" alt="ゆるい犬イラスト「ほめられたいあん」（ウォーターマーク入り）"></figure>
+          <figure class="card"><img src="dog-07.png" alt="ゆるい犬イラスト「びーぐるめ」（ウォーターマーク入り）"></figure>
+        </div>
+      </div>
+      <div class="deck-nav">
+        <span class="hint">SWIPE / TAP →</span>
+        <span class="dots" id="dogsDots"></span>
+      </div>
+      <div class="dogs-cap">
+        <span class="t"><a href="https://suzuri.jp/ai_make_dog" target="_blank" rel="noopener">AIがつくるゆるい犬</a></span><span class="badge" id="deckBadge">1 / 7</span>
+        <span class="d">SUZURI ／ 18作品公開中 — A goods shop of laid-back dogs, born from puns on dog breed names</span>
+      </div>
+      <button class="detail-btn" type="button" id="dogDetailBtn">いまの犬の詳細を見る</button>
+    </figure>
+
+    <div class="index-list rv">
+      <a href="https://stock.adobe.com/contributor/211312841/icemoon" target="_blank" rel="noopener" data-sheet-title="ストックイラスト" data-sheet-body="Adobe Stock（クリエイター名 icemoon）で公開中の、犬種と季節モチーフを中心としたフラットなベクターイラストです。" data-sheet-label="Adobe Stockを開く →"><span class="t">ストックイラスト</span><span class="badge">NEW</span><span class="d">Adobe Stock ／ icemoon — Flat vector illustrations, mainly dog breeds and seasonal motifs<span class="arr">→</span></span></a>
+      <a href="https://x.com/icemoon_design/status/2136310969899135373" target="_blank" rel="noopener"><span class="t">あかねこのクリスマス動画</span><span class="d">X ／ ショート動画 — A 20-second short video about Christmas with Akaneko, my butler<span class="arr">→</span></span></a>
+      <a href="https://www.amazon.com/dp/B0HXW1FCN5" target="_blank" rel="noopener" data-sheet-title="もふもふ猫と冬の星まつり" data-sheet-body="Amazon KDPで販売中の塗り絵本。全40ページ、もふもふ長毛猫が冬の星まつりを冒険します。販売中です。" data-sheet-label="Amazonで見る →"><span class="t">もふもふ猫と冬の星まつり</span><span class="badge">NEW</span><span class="d">Amazon KDP ／ 販売中 — The Fluffy Cat &amp; the Winter Star Festival, a 40-page coloring book, now on sale<span class="arr">→</span></span></a>
+      <a href="https://note.com/icemoon_design/n/nd4dbab021755" target="_blank" rel="noopener"><span class="t">はじめまして</span><span class="d">note ／ プロフィール記事 — My introduction article<span class="arr">→</span></span></a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="sec-label rv">About</div>
+    <div class="about rv">
+      <img src="avatar-moon.png" alt="icemoon の自画像イラスト（三日月に座る赤髪のキャラ）">
+      <div>
+        <p>うつ病です。日中はベッドの上から、AIアシスタントの Muse に懸賞応募・イラスト量産・グッズ販売などを任せています。それでも毎日、ちいさな種をまき続けています。その途中経過を、数字を盛らずに置いておく場所です。</p>
+        <p class="en">I live with depression. During the day, from my bed, I leave the work to my AI assistant, Muse — entering sweepstakes, producing illustrations in bulk, selling goods, and more. Even so, I keep planting small seeds every day. This is a place to keep a record of that journey, with the numbers left honest.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="links">
+    <div class="sec-label rv">Links</div>
+    <div class="links rv">
+      <a href="https://x.com/icemoon_design" target="_blank" rel="noopener">X（@icemoon_design）</a>
+      <a href="https://note.com/icemoon_design" target="_blank" rel="noopener">note</a>
+      <a href="https://suzuri.jp/ai_make_dog" target="_blank" rel="noopener">SUZURI</a>
+      <a href="https://stock.adobe.com/contributor/211312841/icemoon" target="_blank" rel="noopener">Adobe Stock</a>
+    </div>
+    <div style="margin-top:22px"><button class="copy-btn" type="button" id="copyUrlBtn">ポートフォリオURLをコピー</button></div>
+  </section>
+
+  <footer>
+    <div class="f1">© 2026 ICEMOON</div>
+    <div><span class="f2">大きな夢はいらないから、ちいさなしあわせがたくさんほしい。</span></div>
+  </footer>
+
+</div>
+
+<div id="sheetBackdrop"></div>
+<div id="bottomSheet" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="sheet-handle-zone" id="sheetHandle"><span class="sheet-handle"></span></div>
+  <div class="sheet-body">
+    <button class="sheet-close" type="button" id="sheetClose" aria-label="閉じる">×</button>
+    <h3 id="sheetTitle"></h3>
+    <p id="sheetBodyText"></p>
+    <a class="open-link" id="sheetLink" href="#" target="_blank" rel="noopener">開く →</a>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"><span class="check">✓</span><span>コピーしました</span></div>
+<script>
+  // big title: letters appear one by one, then keep waving
+  var h1 = document.getElementById('bigtitle');
+  var text = h1.textContent; h1.textContent = '';
+  text.split('').forEach(function(c, i){
+    var s = document.createElement('span');
+    s.className = 'ch'; s.textContent = c;
+    s.style.animationDelay = (i * 0.07) + 's, ' + (0.9 + i * 0.13) + 's';
+    h1.appendChild(s);
+  });
+  // floating sparkles rising through the page
+  var starsBox = document.getElementById('stars');
+  var glyphs = ['★','✦','·','✧'];
+  for (var i = 0; i < 22; i++){
+    var st = document.createElement('span');
+    st.textContent = glyphs[i % glyphs.length];
+    st.style.left = (Math.random() * 100) + 'vw';
+    st.style.fontSize = (8 + Math.random() * 12) + 'px';
+    st.style.animationDuration = (11 + Math.random() * 14) + 's';
+    st.style.animationDelay = (-Math.random() * 22) + 's';
+    starsBox.appendChild(st);
+  }
+  // reveal on scroll (pop-in)
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  // dogs deck: overlapping cards, swipe flicks the top card to the back
+  var deck = document.getElementById('dogsDeck');
+  var cards = Array.prototype.slice.call(deck.children);
+  var dotsBox = document.getElementById('dogsDots');
+  cards.forEach(function(){ var d = document.createElement('span'); dotsBox.appendChild(d); });
+  var dots = dotsBox.children;
+  var frontIdx = 0;
+  function layout(animate){
+    cards.forEach(function(card, i){
+      var depth = (i - frontIdx + cards.length) % cards.length;
+      card.style.zIndex = String(cards.length - depth);
+      card.classList.toggle('top', depth === 0);
+      if (!animate) card.style.transition = 'none';
+      card.style.transform = 'translateY(' + (depth * 16) + 'px) scale(' + (1 - depth * 0.05) + ') rotate(' + (depth === 0 ? 0 : (depth % 2 === 0 ? 2.6 : -2.6)) + 'deg)';
+      if (!animate){ void card.offsetWidth; card.style.transition = ''; }
+    });
+    for (var k = 0; k < dots.length; k++){ dots[k].classList.toggle('on', k === frontIdx); }
+  }
+  function nextCard(dir){
+    var top = cards[frontIdx];
+    top.style.transform = 'translate(' + (dir * 135) + '%, -14px) rotate(' + (dir * 22) + 'deg)';
+    top.style.opacity = '0';
+    setTimeout(function(){
+      frontIdx = (frontIdx + 1) % cards.length;
+      top.style.opacity = '';
+      layout(false);
+      requestAnimationFrame(function(){ layout(true); });
+    }, 300);
+  }
+  layout(false);
+  var dragX = null, dragDX = 0, moved = false;
+  deck.addEventListener('pointerdown', function(e){
+    dragX = e.clientX; dragDX = 0; moved = false;
+    cards[frontIdx].style.transition = 'none';
+  });
+  deck.addEventListener('pointermove', function(e){
+    if (dragX === null) return;
+    dragDX = e.clientX - dragX;
+    if (Math.abs(dragDX) > 6) moved = true;
+    var top = cards[frontIdx];
+    top.style.transform = 'translate(' + dragDX + 'px, ' + (Math.abs(dragDX) * 0.12) + 'px) rotate(' + (dragDX / 16) + 'deg)';
+  });
+  function endDrag(){
+    if (dragX === null) return;
+    var top = cards[frontIdx];
+    top.style.transition = '';
+    if (Math.abs(dragDX) > 65){ nextCard(dragDX > 0 ? 1 : -1); }
+    else if (!moved){ nextCard(1); }
+    else { layout(true); }
+    dragX = null; dragDX = 0;
+  }
+  deck.addEventListener('pointerup', endDrag);
+  deck.addEventListener('pointercancel', endDrag);
+  deck.addEventListener('pointerleave', function(){ if (dragX !== null) endDrag(); });
+  // tap the hero illustration: burst of stars
+  var hero = document.getElementById('heroImg');
+  hero.addEventListener('click', function(ev){
+    for (var j = 0; j < 14; j++){
+      var b = document.createElement('span');
+      b.className = 'burst';
+      b.textContent = glyphs[j % glyphs.length];
+      b.style.left = ev.clientX + 'px';
+      b.style.top = ev.clientY + 'px';
+      var ang = (Math.PI * 2 * j) / 14 + Math.random() * .4;
+      var dist = 60 + Math.random() * 110;
+      b.style.setProperty('--dx', (Math.cos(ang) * dist) + 'px');
+      b.style.setProperty('--dy', (Math.sin(ang) * dist - 30) + 'px');
+      document.body.appendChild(b);
+      (function(el){ setTimeout(function(){ el.remove(); }, 950); })(b);
+    }
+  });
+
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* 47 Badge Pop */
+  function popBadge(el, newText){
+    if(!el) return;
+    if(reducedMotion){ if(newText!=null) el.textContent=newText; return; }
+    el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+    if(newText!=null){ setTimeout(function(){ el.textContent=newText; }, 120); }
+  }
+  var newBadge = document.getElementById('newBadge');
+  setTimeout(function(){ popBadge(newBadge, 'NEW'); }, 700);
+  var deckBadge = document.getElementById('deckBadge');
+  /* hook into deck layout: observe frontIdx changes via dots */
+  var lastFront = -1;
+  setInterval(function(){
+    if(typeof frontIdx !== 'undefined' && frontIdx !== lastFront){
+      if(lastFront !== -1) popBadge(deckBadge, (frontIdx+1)+' / '+cards.length);
+      else deckBadge.textContent = (frontIdx+1)+' / '+cards.length;
+      lastFront = frontIdx;
+    }
+  }, 120);
+
+  /* 30 Bottom Sheet */
+  var sheet = document.getElementById('bottomSheet'), backdrop = document.getElementById('sheetBackdrop');
+  var sheetTitle=document.getElementById('sheetTitle'), sheetText=document.getElementById('sheetBodyText'), sheetLink=document.getElementById('sheetLink');
+  var dogNames=['どこらへんてぃーの','ぷーです','ぷーです(トイプー)','ちわわせ','さむえど','ほめられたいあん','びーぐるめ'];
+  function openSheet(title, body, url, label){
+    sheetTitle.textContent=title; sheetText.textContent=body;
+    if(url){ sheetLink.href=url; sheetLink.textContent=label||'開く →'; sheetLink.style.display=''; } else sheetLink.style.display='none';
+    sheet.classList.add('open'); backdrop.classList.add('open'); sheet.setAttribute('aria-hidden','false'); sheet.style.transform='';
+  }
+  function closeSheet(){ sheet.classList.remove('open'); backdrop.classList.remove('open'); sheet.setAttribute('aria-hidden','true'); sheet.style.transform=''; }
+  document.querySelectorAll('[data-sheet-title]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      if(el.tagName==='A') e.preventDefault();
+      openSheet(el.getAttribute('data-sheet-title'), el.getAttribute('data-sheet-body')||'', el.getAttribute('data-sheet-url')||el.getAttribute('href')||'', el.getAttribute('data-sheet-label')||'');
+    });
+  });
+  var dogBtn=document.getElementById('dogDetailBtn');
+  if(dogBtn) dogBtn.addEventListener('click', function(){
+    var n=dogNames[frontIdx]||'ゆるい犬';
+    openSheet('AIがつくるゆるい犬 ― '+n, 'SUZURIショップ「AIがつくるゆるい犬」のカードデッキで、いま先頭にいる犬です。犬種名のもじりギャグのゆるい犬シリーズ、グッズ販売中です。', 'https://suzuri.jp/ai_make_dog', 'SUZURIで見る →');
+  });
+  document.getElementById('sheetClose').addEventListener('click', closeSheet);
+  backdrop.addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeSheet(); });
+  /* drag to open/close follow finger, correction 340ms via CSS transition */
+  var dragY=null, dragDY=0, sheetH=0;
+  var handle=document.getElementById('sheetHandle');
+  handle.addEventListener('pointerdown', function(e){ dragY=e.clientY; dragDY=0; sheetH=sheet.offsetHeight; sheet.classList.add('dragging'); handle.setPointerCapture(e.pointerId); });
+  handle.addEventListener('pointermove', function(e){ if(dragY===null) return; dragDY=Math.max(0, e.clientY-dragY); sheet.style.transform='translateY('+dragDY+'px)'; });
+  function endSheetDrag(){ if(dragY===null) return; sheet.classList.remove('dragging'); if(dragDY>110) closeSheet(); else { sheet.style.transform=''; } dragY=null; dragDY=0; }
+  handle.addEventListener('pointerup', endSheetDrag); handle.addEventListener('pointercancel', endSheetDrag);
+
+  /* 22 Tab Stretch */
+  var nav=document.getElementById('mainNav'), underline=document.getElementById('tabUnderline'), navLinks=Array.prototype.slice.call(nav.querySelectorAll('a[data-tab]')), currentTab=null;
+  function moveUnderline(link, animate){
+    if(!link) return;
+    var targetLeft=link.offsetLeft, targetWidth=link.offsetWidth;
+    if(!animate || reducedMotion || !currentTab){ underline.style.transition='none'; underline.style.left=targetLeft+'px'; underline.style.width=targetWidth+'px'; void underline.offsetWidth; underline.style.transition=''; currentTab=link; return; }
+    var oldLeft=underline.offsetLeft, oldWidth=underline.offsetWidth, oldRight=oldLeft+oldWidth, newRight=targetLeft+targetWidth;
+    var stretchLeft=Math.min(oldLeft,targetLeft), stretchRight=Math.max(oldRight,newRight);
+    underline.style.transition='left .17s ease, width .17s ease';
+    underline.style.left=stretchLeft+'px'; underline.style.width=(stretchRight-stretchLeft)+'px';
+    setTimeout(function(){ underline.style.transition='left .16s ease, width .16s ease'; underline.style.left=targetLeft+'px'; underline.style.width=targetWidth+'px'; }, reducedMotion?0:175);
+    currentTab=link;
+  }
+  navLinks.forEach(function(a){ a.addEventListener('click', function(){ navLinks.forEach(function(x){x.classList.remove('active')}); a.classList.add('active'); moveUnderline(a,true); }); });
+  window.addEventListener('resize', function(){ moveUnderline(currentTab,false); });
+  setTimeout(function(){ moveUnderline(navLinks[0], false); }, 50);
+  /* scroll spy */
+  var spySections=['works','about','links'].map(function(id){return document.getElementById(id)});
+  window.addEventListener('scroll', function(){
+    var y=window.scrollY+180, idx=0;
+    spySections.forEach(function(sec,i){ if(sec && sec.offsetTop<=y) idx=i; });
+    if(navLinks[idx] && currentTab!==navLinks[idx]){ navLinks.forEach(function(x){x.classList.remove('active')}); navLinks[idx].classList.add('active'); moveUnderline(navLinks[idx], true); }
+  }, {passive:true});
+
+  /* 41 Toast + Copy */
+  var toast=document.getElementById('toast'), toastTimer=null;
+  function showToast(){ toast.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){ toast.classList.remove('show'); }, 2300); }
+  document.getElementById('copyUrlBtn').addEventListener('click', function(){
+    var url='https://icemoon-nameless.github.io/';
+    function done(){ showToast(); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done).catch(function(){ fallback(); }); } else fallback();
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=url; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done(); }
+  });
+
+  /* 56 Day to Night */
+  document.getElementById('dnToggle').addEventListener('click', function(){
+    document.body.classList.toggle('day');
+  });
+
+</script>
+</body>
+</html>
