@@ -193,7 +193,7 @@
         <span class="dots" id="dogsDots"></span>
       </div>
       <div class="dogs-cap">
-        <span class="t"><a href="https://suzuri.jp/ai_make_dog" target="_blank" rel="noopener">AIがつくるゆるい犬</a></span><span class="badge" id="deckBadge">1 / 7</span>
+        <span class="t"><a href="https://suzuri.jp/ai_make_dog" target="_blank" rel="noopener">AIがつくるゆるい犬</a></span>
         <span class="d">SUZURI ／ 18作品公開中 — A goods shop of laid-back dogs, born from puns on dog breed names</span>
       </div>
       <button class="detail-btn" type="button" id="dogDetailBtn">いまの犬の詳細を見る</button>
@@ -356,16 +356,6 @@
   }
   var newBadge = document.getElementById('newBadge');
   setTimeout(function(){ popBadge(newBadge, 'NEW'); }, 700);
-  var deckBadge = document.getElementById('deckBadge');
-  /* hook into deck layout: observe frontIdx changes via dots */
-  var lastFront = -1;
-  setInterval(function(){
-    if(typeof frontIdx !== 'undefined' && frontIdx !== lastFront){
-      if(lastFront !== -1) popBadge(deckBadge, (frontIdx+1)+' / '+cards.length);
-      else deckBadge.textContent = (frontIdx+1)+' / '+cards.length;
-      lastFront = frontIdx;
-    }
-  }, 120);
 
   /* 30 Bottom Sheet */
   var sheet = document.getElementById('bottomSheet'), backdrop = document.getElementById('sheetBackdrop');
