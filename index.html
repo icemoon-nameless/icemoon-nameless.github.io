@@ -9,12 +9,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="icemoon — Illustration Portfolio">
 <meta property="og:description" content="icemoonのポートフォリオ。SUZURIのゆるい犬グッズ、note連載「種まき日記」、ストックイラストなど、AIアシスタントMuseと一緒に作っているものたち。">
-<meta property="og:url" content="https://icemoon-nameless.github.io/">
-<meta property="og:image" content="https://icemoon-nameless.github.io/moon-illustration.png">
+<meta property="og:url" content="">
+<meta property="og:image" content="moon-illustration.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="icemoon — Illustration Portfolio">
 <meta name="twitter:description" content="AIと暮らす、ちいさな作品庫。SUZURIのゆるい犬、note連載、ストックイラスト、塗り絵本。">
-<meta name="twitter:image" content="https://icemoon-nameless.github.io/moon-illustration.png">
+<meta name="twitter:image" content="moon-illustration.png">
 
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -161,9 +161,23 @@
   .sheet-date { font-size:11px; letter-spacing:.22em; color:#ffe9a8; margin-bottom:8px; min-height:1em; }
   body.day .sheet-date { color:#b45309; }
 
+
+  
+
+
+  /* === Yome11 improvements 2027-01-01: moon glow / sheet image === */
+  figure.work, .hero { position:relative; }
+  .hero-glow { position:absolute; inset:-8% -4%; border-radius:50%; background:radial-gradient(closest-side, rgba(255,233,168,.28), rgba(255,233,168,.08) 55%, transparent 72%); filter:blur(6px); pointer-events:none; z-index:0; animation:moonglow 7s ease-in-out infinite; }
+  .hero-img { position:relative; z-index:1; }
+  @keyframes moonglow { 0%,100% { opacity:.45; transform:scale(1); } 50% { opacity:.95; transform:scale(1.05); } }
+  @media (prefers-reduced-motion: reduce) { .hero-glow { animation:none; opacity:.6; } }
+  .sheet-img { width:100%; border-radius:10px; margin-bottom:12px; display:none; }
+  .sheet-img.show { display:block; }
+
 </style>
 </head>
 <body>
+
 <div id="stars" aria-hidden="true"></div>
 <div class="wrap">
 
@@ -176,10 +190,10 @@
     <h1 id="bigtitle">icemoon</h1>
     <div><span class="sub">Illustration Portfolio</span></div>
     <div class="tag">AIと暮らす、<span class="hl">ちいさな</span>作品庫</div>
-    <div class="hero-cta"><a class="primary" href="#works">作品を見る ↓</a><a href="https://suzuri.jp/ai_make_dog" target="_blank" rel="noopener">SUZURIのお店へ →</a></div>
+    <div class="hero-cta"><a class="primary" href="#works">作品をのぞく ↓</a><a href="https://suzuri.jp/ai_make_dog" target="_blank" rel="noopener">SUZURIでグッズを見る →</a></div>
   </div>
 
-  <img class="hero-img" id="heroImg" fetchpriority="high" src="moon-illustration.png" alt="三日月に座る赤髪のキャラのイラスト（青い星空）">
+  <span class="hero-glow"></span><img class="hero-img" id="heroImg" fetchpriority="high" src="moon-illustration.png" alt="三日月に座る赤髪のキャラのイラスト（青い星空）">
 
   <section id="works">
     <div class="sec-label rv">Works</div>
@@ -192,7 +206,7 @@
         <span class="t">種まき日記</span>
         <span class="d">note ／ 毎日連載中 — A real-life serial diary on note</span>
       </figcaption>
-      <button class="detail-btn" type="button" data-sheet-title="種まき日記" data-sheet-body="noteで毎日連載中の実録日記。うつ病の私がAIアシスタント Muse に働いてもらいながら、生活改善と収入づくりに取り組む過程を、結果が出る前から書いています。" data-sheet-url="https://note.com/icemoon_design" data-sheet-label="noteで読む →" data-sheet-date="2026-12-25 連載開始">詳細を見る</button>
+      <button class="detail-btn" type="button" data-sheet-title="種まき日記" data-sheet-body="noteで毎日連載中の実録日記。うつ病の私がAIアシスタント Muse に働いてもらいながら、生活改善と収入づくりに取り組む過程を、結果が出る前から書いています。" data-sheet-url="https://note.com/icemoon_design" data-sheet-label="noteで読む →" data-sheet-date="2026-12-25 連載開始" data-sheet-img="profile-header.png">詳細を見る</button>
     </figure>
 
     <figure class="work rv">
@@ -219,9 +233,9 @@
     </figure>
 
     <div class="index-list rv">
-      <a href="https://stock.adobe.com/contributor/211312841/icemoon" target="_blank" rel="noopener" data-sheet-title="ストックイラスト" data-sheet-body="Adobe Stock（クリエイター名 icemoon）で公開中の、犬種と季節モチーフを中心としたフラットなベクターイラストです。" data-sheet-label="Adobe Stockを開く →" data-sheet-date="Adobe Stock ／ 公開中"><span class="t">ストックイラスト</span><span class="d">Adobe Stock ／ icemoon — Flat vector illustrations, mainly dog breeds and seasonal motifs<span class="arr">→</span></span></a>
+      <a href="https://stock.adobe.com/contributor/211312841/icemoon" target="_blank" rel="noopener" data-sheet-title="ストックイラスト" data-sheet-body="Adobe Stock（クリエイター名 icemoon）で公開中の、犬種と季節モチーフを中心としたフラットなベクターイラストです。" data-sheet-label="Adobe Stockを開く →" data-sheet-date="Adobe Stock ／ 公開中" data-sheet-img="dog-03.png"><span class="t">ストックイラスト</span><span class="d">Adobe Stock ／ icemoon — Flat vector illustrations, mainly dog breeds and seasonal motifs<span class="arr">→</span></span></a>
       <a href="https://x.com/icemoon_design/status/2136310969899135373" target="_blank" rel="noopener"><span class="t">あかねこのクリスマス動画</span><span class="d">X ／ ショート動画 — A 20-second short video about Christmas with Akaneko, my butler<span class="arr">→</span></span></a>
-      <a href="https://www.amazon.com/dp/B0HXW1FCN5" target="_blank" rel="noopener" data-sheet-title="もふもふ猫と冬の星まつり" data-sheet-body="Amazon KDPで販売中の塗り絵本。全40ページ、もふもふ長毛猫が冬の星まつりを冒険します。販売中です。" data-sheet-label="Amazonで見る →" data-sheet-date="2026-12-27 発売"><span class="t">もふもふ猫と冬の星まつり</span><span class="d">Amazon KDP ／ 販売中 — The Fluffy Cat &amp; the Winter Star Festival, a 40-page coloring book, now on sale<span class="arr">→</span></span></a>
+      <a href="https://www.amazon.com/dp/B0HXW1FCN5" target="_blank" rel="noopener" data-sheet-title="もふもふ猫と冬の星まつり" data-sheet-body="Amazon KDPで販売中の塗り絵本。全40ページ、もふもふ長毛猫が冬の星まつりを冒険します。販売中です。" data-sheet-label="Amazonで見る →" data-sheet-date="2026-12-27 発売" data-sheet-img="avatar-moon.png"><span class="t">もふもふ猫と冬の星まつり</span><span class="d">Amazon KDP ／ 販売中 — The Fluffy Cat &amp; the Winter Star Festival, a 40-page coloring book, now on sale<span class="arr">→</span></span></a>
       <a href="https://note.com/icemoon_design/n/nd4dbab021755" target="_blank" rel="noopener"><span class="t">はじめまして</span><span class="d">note ／ プロフィール記事 — My introduction article<span class="arr">→</span></span></a>
     </div>
   </section>
@@ -260,7 +274,7 @@
   <div class="sheet-handle-zone" id="sheetHandle"><span class="sheet-handle"></span></div>
   <div class="sheet-body">
     <button class="sheet-close" type="button" id="sheetClose" aria-label="閉じる">×</button>
-    <div class="sheet-date" id="sheetDate"></div>
+    <img class="sheet-img" id="sheetImg" alt=""><div class="sheet-date" id="sheetDate"></div>
     <h3 id="sheetTitle"></h3>
     <p id="sheetBodyText"></p>
     <a class="open-link" id="sheetLink" href="#" target="_blank" rel="noopener">開く →</a>
@@ -372,8 +386,10 @@
   var sheet = document.getElementById('bottomSheet'), backdrop = document.getElementById('sheetBackdrop');
   var sheetTitle=document.getElementById('sheetTitle'), sheetText=document.getElementById('sheetBodyText'), sheetLink=document.getElementById('sheetLink');
   var dogNames=['どこらへんてぃーの','ぷーです','ぷーです(トイプー)','ちわわせ','さむえど','ほめられたいあん','びーぐるめ'];
-  function openSheet(title, body, url, label, date){
+  function openSheet(title, body, url, label, date, img){
     document.getElementById('sheetDate').textContent = date || '';
+    var si = document.getElementById('sheetImg');
+    if (img) { si.src = img; si.classList.add('show'); } else { si.classList.remove('show'); si.removeAttribute('src'); }
     sheetTitle.textContent=title; sheetText.textContent=body;
     if(url){ sheetLink.href=url; sheetLink.textContent=label||'開く →'; sheetLink.style.display=''; } else sheetLink.style.display='none';
     sheet.classList.add('open'); backdrop.classList.add('open'); sheet.setAttribute('aria-hidden','false'); sheet.style.transform='';
@@ -382,13 +398,13 @@
   document.querySelectorAll('[data-sheet-title]').forEach(function(el){
     el.addEventListener('click', function(e){
       if(el.tagName==='A') e.preventDefault();
-      openSheet(el.getAttribute('data-sheet-title'), el.getAttribute('data-sheet-body')||'', el.getAttribute('data-sheet-url')||el.getAttribute('href')||'', el.getAttribute('data-sheet-label')||'', el.getAttribute('data-sheet-date')||'');
+      openSheet(el.getAttribute('data-sheet-title'), el.getAttribute('data-sheet-body')||'', el.getAttribute('data-sheet-url')||el.getAttribute('href')||'', el.getAttribute('data-sheet-label')||'', el.getAttribute('data-sheet-date')||'', el.getAttribute('data-sheet-img')||'');
     });
   });
   var dogBtn=document.getElementById('dogDetailBtn');
   if(dogBtn) dogBtn.addEventListener('click', function(){
     var n=dogNames[frontIdx]||'ゆるい犬';
-    openSheet('AIがつくるゆるい犬 ― '+n, 'SUZURIショップ「AIがつくるゆるい犬」のカードデッキで、いま先頭にいる犬です。犬種名のもじりギャグのゆるい犬シリーズ、グッズ販売中です。', 'https://suzuri.jp/ai_make_dog', 'SUZURIで見る →', '2026-12-18 開店');
+    openSheet('AIがつくるゆるい犬 ― '+n, 'SUZURIショップ「AIがつくるゆるい犬」のカードデッキで、いま先頭にいる犬です。犬種名のもじりギャグのゆるい犬シリーズ、グッズ販売中です。', 'https://suzuri.jp/ai_make_dog', 'SUZURIで見る →', '2026-12-18 開店', 'dog-01.png');
   });
   document.getElementById('sheetClose').addEventListener('click', closeSheet);
   backdrop.addEventListener('click', closeSheet);
@@ -430,7 +446,7 @@
   var toast=document.getElementById('toast'), toastTimer=null;
   function showToast(){ toast.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){ toast.classList.remove('show'); }, 2300); }
   document.getElementById('copyUrlBtn').addEventListener('click', function(){
-    var url='https://icemoon-nameless.github.io/';
+    var url='';
     function done(){ showToast(); }
     if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done).catch(function(){ fallback(); }); } else fallback();
     function fallback(){ var ta=document.createElement('textarea'); ta.value=url; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done(); }
@@ -442,5 +458,7 @@
   });
 
 </script>
+
+
 </body>
 </html>
